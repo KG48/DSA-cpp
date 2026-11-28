@@ -8,33 +8,33 @@ int primMST(int V, vector<vector<pair<int, int>>> adj) {
 
     vector<bool> inMST(V, false);
 
-    int mstCost = 0;
+    int mstCost = 0;  // initial cost is zero 
 
     // min heap
     priority_queue< 
-    pair<int, int>, 
-    vector<pair<int, int>>, 
-    greater<pair<int, int>>> 
-    pq;
+    pair<int, int>,             // creates pair in min heap 
+    vector<pair<int, int>>,     // stores the pair in vector // internal storage
+    greater<pair<int, int>>>    // creates min heap and select smallest pair and put it on the top 
+    pq;                         // priority queue name 
 
 
-    pq.push({0, 0});
+    pq.push({0, 0});            // pushing initial vertes with zero edge weight to the min heap
 
-    while(pq.size() > 0) {
-        auto p = pq.top();
-        int wt = p.first;
-        int u = p.second;
+    while(pq.size() > 0) {          // run until min heap has element 
+        auto p = pq.top();          // store smalles pair in p 
+        int wt = p.first;           // wt = first value from pair
+        int u = p.second;           // u  = second value from pair
         pq.pop();  
 
-        if(!inMST[u]) {
-            inMST[u] = true;
-            mstCost += wt;
+        if(!inMST[u]) {             // no value in mst 
+            inMST[u] = true;        // mark vertex as  visited vertex 
+            mstCost += wt;           // store current edge weight  // update MST cost
 
-            for(int i =0; i < adj[u].size(); i++) {
-                int v = adj[u][i].first;
-                int w = adj[u][i].second;
+            for(int i =0; i < adj[u].size(); i++) {   // traverse ajacent vertex 
+                int v = adj[u][i].first;           // extract neighbour vertex
+                int w = adj[u][i].second;           // and edge weight 
 
-                pq.push({w, v});
+                pq.push({w, v});                    //push into priority queue
             }
         }
     }
