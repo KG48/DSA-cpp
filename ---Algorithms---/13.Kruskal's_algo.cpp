@@ -3,6 +3,8 @@
 #include <algorithm>
 using namespace std;
 
+// to stop at V-1 edges to avoid unnessasary comparisons
+
 
 class Edge {
     public :
@@ -65,8 +67,9 @@ class Graph {
         void kruskal()  {
             sort(edges.begin(), edges.end());
             int mstCost = 0;
+            int count = 0;
 
-            for(int i= 0; i <edges.size(); i++) {
+            for(int i= 0; i <edges.size() && count < V-1; i++) {
                 Edge e = edges[i];
 
                 int parU = find(e.u);
@@ -75,6 +78,7 @@ class Graph {
                 if(parU != parV) {
                     unionByRank(e.u, e.v);
                     mstCost += e.wt;
+                    count ++;
                 }
             }
             cout << "Mst Cost :- " << mstCost << endl;
